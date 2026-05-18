@@ -98,9 +98,6 @@ export default class DCFProfileToggles {
         const expandedState = toggleProfileStartExpanded === 'true' ? 'open' : 'close';
         this.toggleSwitched(expandedState, true);
 
-        const requiredState = toggleProfileRequired === 'true' ? 'open' : 'close';
-        this.toggleSwitched(requiredState, true);
-
         // set up the event listeners for the profile toggle and element
         this.#eventListeners();
 
@@ -199,7 +196,30 @@ export default class DCFProfileToggles {
         this.toggleTargetElement.addEventListener(DCFProfileToggles.events('commandToggle'), () => {
             this.toggleSwitched();
         });
+
+        // this.toggleTargetElement.addEventListener(DCFProfileToggles.events('commandOpen'), () => {
+        //     this.sectionControl('open');
+        // },);
+
+        // this.toggleTargetElement.addEventListener(DCFProfileToggles.events('commandClose'),() => {
+        //         this.sectionControl('close');
+        // },);
     }
+
+    // sectionControl(state = '') {
+    //     const form = this.toggleTargetElement.querySelector('form');
+    //     if (!form) { return; }
+        
+    //     const toggleSections = form.querySelectorAll('fieldset[id][data-expanded]');
+
+    //     toggleSections.forEach((section) => {
+    //         if (state === 'open') {
+    //             this.#updateSection(section);
+    //         } else if (state === 'close') {
+    //             this.#clearSection(section);
+    //         }
+    //     });
+    // }
 
     // Handles the logic for the profile toggle
     // This will only call the animations
@@ -297,4 +317,34 @@ export default class DCFProfileToggles {
         element.addEventListener('transitionend', onEnd, {once: true});
         element.addEventListener('animationend', onEnd, {once: true});
     }
+
+    // #updateSection(section) {
+    //     const inputs = section.querySelector('[data-required]');
+
+    //     inputs.forEach((input) => {
+    //         const parentToggle= input.closest('fieldset[id]');
+
+    //         if (parentToggle !== section) {
+    //             return;
+    //         }
+
+    //         input.setAttribute('data-required', 'true');
+    //         input.setAttribute('required', '');
+    //     });
+    // }
+
+    // #clearSection(section) {
+    //     const inputs = section.querySelectorAll('[data-required]');
+
+    //     inputs.forEach((input) => {
+    //         input.setAttribute('data-required', 'false');
+    //         input.removeAttribute('required');
+    //     });
+
+    //     const nestedSections = section.querySelectorAll('fieldset[id]');
+
+    //     nestedSections.forEach((nested) => {
+    //         nested.setAttribute('data-expanded', 'false');
+    //     });
+    // }
 }
