@@ -2,9 +2,9 @@ import DCFButtonToggles from './dcf-button-toggle.js';
 
 const toggleSections = {};
 
-export default class DCFProfileToggles {
+export default class DCFOptionalToggles {
 
-    toggleProfileElement = null;
+    toggleOptionalElement = null;
 
     toggleTargetElement = null;
 
@@ -12,18 +12,18 @@ export default class DCFProfileToggles {
 
     buttonToggleInstance = null;
 
-    constructor(toggleProfileElement, options = {}) {
+    constructor(toggleOptionalElement, options = {}) {
 
-        this.toggleProfileElement = toggleProfileElement;
+        this.toggleOptionalElement = toggleOptionalElement;
 
         // Initialize actual button toggle behavior
         this.buttonToggleInstance = new DCFButtonToggles(
-            this.toggleProfileElement,
+            this.toggleOptionalElement,
             options
         );
 
         // Get controlled section
-        const targetId = this.toggleProfileElement.dataset.controls;
+        const targetId = this.toggleOptionalElement.dataset.controls;
 
         this.toggleTargetElement = document.getElementById(targetId);
 
@@ -45,7 +45,7 @@ export default class DCFProfileToggles {
 
         // Initial state sync
         if (
-            this.toggleProfileElement.getAttribute('aria-expanded') === 'true'
+            this.toggleOptionalElement.getAttribute('aria-expanded') === 'true'
         ) {
             this.section.setAttribute('data-expanded', 'true');
             this.#updateSection(this.section);
@@ -73,7 +73,7 @@ export default class DCFProfileToggles {
     #eventListeners() {
 
         this.toggleTargetElement.addEventListener(
-            DCFProfileToggles.events('toggleElementOn'),
+            DCFOptionalToggles.events('toggleElementOn'),
             () => {
                 this.section.setAttribute('data-expanded', 'true');
                 this.#updateSection(this.section);
@@ -81,7 +81,7 @@ export default class DCFProfileToggles {
         );
 
         this.toggleTargetElement.addEventListener(
-            DCFProfileToggles.events('toggleElementOff'),
+            DCFOptionalToggles.events('toggleElementOff'),
             () => {
                 this.section.setAttribute('data-expanded', 'false');
                 this.#clearSection(this.section);
